@@ -5,7 +5,6 @@
 	needs to work more parallized
 - prepare_registries.yml
 	makes many long lasting steps with no output - should be better separated / visible
-
 - Improve Lab Guide - STATUS: started
 	01 DONE. I added the prep10imagemode part. 
 	02 not started at all
@@ -41,6 +40,15 @@ Things to improve (from lab-execution):
 * Time is good, maybe a bit too tight (also because we started a bit late and oc and virtctl)
 * Many users did not know how to access the oc and virtctl in the console
 * podman build explain what they are actually doing with it, because there were some users he did not understand
+
+IDEAS: 
+
+* Keep Step 1 simple: Start with the basics (Containerfile + bootc-image-builder + booting on OpenShift Virtualization) before adding automation.
+* Use OpenShift Pipelines (Tekton) for Step 2: Trigger a pre-built pipeline from a Git push to build the bootc image, run smoke tests as a container, and update the VM.
+* Show Day-1 vs. Day-2 updates: Create the VM/disk once, then push Day-2 OS updates via container image tags and bootc upgrade.
+* Add a quick CISO/security check: Compare squashed vs. un-squashed images or show a basic policy/admission check without bogging down the lab.
+* Include a live rollback test: Push a broken config/change and show automatic rollback to the last working image.
+* Frame around a real fleet use case: Position it as modernizing legacy/Windows or appliance fleets (like Diebold Nixdorf / ATMs or edge devices) on OpenShift.
 
 OLD ISSUES:
 
