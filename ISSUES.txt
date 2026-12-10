@@ -24,9 +24,15 @@ The image mode vm needs:
 Things to improve (from lab-execution):
 
 * Download oc and virtcl before starting to present (if not it takes too long?)
+	* to execute on MAC you need:
+	    xattr -l  to list extended attributes
+            xattr -d  to delete these attributes
 * If possible build OCP environment from scratch
 	this would / could enable direkt ssh access to thesource -VM; this avoids oc and virtctl download.
 * Write in the description of the lab / into the invitation, which tools they need to download at home before the lab
+* bootc —skip-ssl does not exist anymore => Cert needs to be stored on correct place to make things work...
+* credentials.cgi could provide a 3-line shell script which sets the varables as needed - for cut & past
+
 * Ansible Playbooks parallel instead of one after the others
 	needed for scaling 
 * Problems to run oc on Mac
@@ -44,7 +50,8 @@ Things to improve (from lab-execution):
 IDEAS: 
 
 * Keep Step 1 simple: Start with the basics (Containerfile + bootc-image-builder + booting on OpenShift Virtualization) before adding automation.
-* Use OpenShift Pipelines (Tekton) for Step 2: Trigger a pre-built pipeline from a Git push to build the bootc image, run smoke tests as a container, and update the VM.
+*** Use OpenShift Pipelines (Tekton) for Step 2: Trigger a pre-built pipeline from a Git push to build the bootc image, run smoke tests as a container, and update the VM.
+
 * Show Day-1 vs. Day-2 updates: Create the VM/disk once, then push Day-2 OS updates via container image tags and bootc upgrade.
 * Add a quick CISO/security check: Compare squashed vs. un-squashed images or show a basic policy/admission check without bogging down the lab.
 * Include a live rollback test: Push a broken config/change and show automatic rollback to the last working image.
